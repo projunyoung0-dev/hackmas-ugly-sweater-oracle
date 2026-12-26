@@ -1,0 +1,11 @@
+{
+  "github_gateway": "http://sprite.internal/v1/gateway/github/<connection-id>",
+  "connector_id": "<connection-id>",
+  "cardwall_repo": "projunyoung0-dev/hackmas-ugly-sweater-cardwall",
+  "code_repo": "projunyoung0-dev/hackmas-ugly-sweater-oracle",
+  "public_url": "https://hackmas-notes-callv.sprites.app",
+  "sprite_name": "hackmas-notes",
+  "scopes": "repo, read:org",
+  "deadline": "2027-01-02T16:59:00+09:00",
+  "card_label": "ugly-sweater-card"
+}
