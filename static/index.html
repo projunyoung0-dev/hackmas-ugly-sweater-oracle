@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>🎄 The Ugly Sweater Oracle — Mujeok Notes · Hack-mas 2026</title>
+  <meta name="description" content="A gloriously tacky personal agent on a Fly.io Sprite. It reads GitHub through a Sprites connector (key never enters the Sprite) and knits your message into a one-of-a-kind ugly Christmas sweater, then hangs it on a GitHub cardwall.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧶</text></svg>">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<div id="lights" aria-hidden="true"></div>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    🎄 MERRY HACK-MAS 2026 🎄 THE UGLY SWEATER ORACLE 🧶 RUNS ON A FLY.IO SPRITE ⚡ READS GITHUB THROUGH A SPRITES CONNECTOR (KEY NEVER ENTERS THE SPRITE) 🔌 KNITS YOUR MESSAGE INTO A HIDEOUS SWEATER 🧶 HANGS IT ON A GITHUB CARDWALL 📌 HO HO HO 🎅
+    🎄 MERRY HACK-MAS 2026 🎄 THE UGLY SWEATER ORACLE 🧶 RUNS ON A FLY.IO SPRITE ⚡ READS GITHUB THROUGH A SPRITES CONNECTOR (KEY NEVER ENTERS THE SPRITE) 🔌 KNITS YOUR MESSAGE INTO A HIDEOUS SWEATER 🧶 HANGS IT ON A GITHUB CARDWALL 📌 HO HO HO 🎅
+  </div>
+</div>
+
+<header class="hero">
+  <div class="hero-badges">
+    <span class="badge blink-a">🎄 FLY.IO HACK-MAS 2026</span>
+    <span class="badge blink-b">🏆 UGLIEST SWEATER AWARD ENTRY</span>
+    <span class="badge blink-c">🔌 SPRITES 2 + GITHUB CONNECTOR</span>
+  </div>
+
+  <h1 class="title" aria-label="The Ugly Sweater Oracle">
+    <span class="w wobble">THE</span>
+    <span class="w rainbow">UGLY</span>
+    <span class="w wobble2">SWEATER</span>
+    <span class="w rainbow2">ORACLE</span>
+    <span class="w spin">🎄</span><span class="w bounce">🧶</span><span class="w spin2">🎅</span>
+  </h1>
+
+  <p class="tagline">
+    A <b>gloriously tacky personal agent</b> that lives on a <b>Fly.io Sprite</b>, reads GitHub through a
+    <b>Sprites connector</b> (the key never enters the Sprite!), and knits your holiday message into a
+    one-of-a-kind, criminally hideous Christmas sweater — then hangs it on a live GitHub cardwall.
+  </p>
+
+  <div class="hero-cta">
+    <a class="btn big red" href="#step2">🧶 KNIT A SWEATER NOW 🧶</a>
+    <button class="btn blue" id="jingleBtn" type="button">🔊 PLAY THE TACKY JINGLE</button>
+  </div>
+  <p class="hero-note">0원 · no sign-up · no cookies · no tracking · 100% hand-knitted SVG · sprinkles included</p>
+</header>
+
+<main>
+  <!-- STEP 1 -->
+  <section class="panel rainbow-border" id="step1">
+    <h2><span class="num">1</span> THE ORACLE READS GITHUB <span class="via">via Sprites connector 🔌</span></h2>
+    <div class="conn-row">
+      <span id="connBadge" class="conn-badge loading">⏳ dialling the Sprites gateway…</span>
+      <button class="btn small" id="refreshGh" type="button">🔄 RE-READ GITHUB 🔌</button>
+    </div>
+    <div class="stat-grid" id="ghStats"></div>
+    <div class="repo-list" id="ghRepos"></div>
+    <p class="fineprint">
+      Live call: <code>GET http://sprite.internal/v1/gateway/github/&lt;connector&gt;/user</code> from inside Sprite
+      <code>hackmas-notes</code> — no Authorization header, no GitHub token on the Sprite. The gateway attaches the credential.
+    </p>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="panel" id="step2">
+    <h2><span class="num">2</span> TELL THE ORACLE WHO DESERVES THIS SWEATER</h2>
+    <form id="knitForm" autocomplete="off">
+      <div class="form-grid">
+        <label class="field">
+          <span>WHO IS IT FOR?</span>
+          <input id="recipient" name="recipient" maxlength="24" value="SANTA" placeholder="SANTA">
+        </label>
+        <label class="field wide">
+          <span>WHAT DOES THE SWEATER SAY? (max 120)</span>
+          <textarea id="message" name="message" maxlength="120" rows="2" placeholder="LOOSE SOCKS FROM MY BROTHER">FRUITCAKE AGAIN</textarea>
+        </label>
+      </div>
+
+      <div class="chips" id="presets">
+        <button type="button" class="chip" data-msg="LOOSE SOCKS FROM MY BROTHER" data-rec="MY BROTHER">🧦 Loose socks</button>
+        <button type="button" class="chip" data-msg="FRUITCAKE AGAIN" data-rec="GRANDMA">🍰 Fruitcake again</button>
+        <button type="button" class="chip" data-msg="ANOTHER MUG" data-rec="MY SECRET SANTA">☕ Another mug</button>
+        <button type="button" class="chip" data-msg="NAUGHTY LIST" data-rec="SANTA">😈 Naughty list</button>
+        <button type="button" class="chip" data-msg="HALF A BATTERY" data-rec="THE CAT">🔋 Half a battery</button>
+        <button type="button" class="chip" data-msg="HO HO NO" data-rec="MY BOSS">🎅 Ho ho no</button>
+      </div>
+
+      <fieldset class="levels">
+        <legend>TACKINESS LEVEL</legend>
+        <label class="lvl"><input type="radio" name="level" value="1"><span>1 · MILD 🌶</span></label>
+        <label class="lvl"><input type="radio" name="level" value="2"><span>2 · TACKY 🎄🎄</span></label>
+        <label class="lvl"><input type="radio" name="level" value="3" checked><span>3 · CRIMINALLY TACKY 🎄🎄🎄</span></label>
+        <label class="lvl"><input type="radio" name="level" value="4"><span>4 · EGGNOG MODE ☠️</span></label>
+      </fieldset>
+
+      <button class="btn big green" type="submit" id="knitBtn">🧶 KNIT MY SWEATER 🧶</button>
+    </form>
+
+    <div id="knitResult" class="hidden">
+      <div class="sweater-stage">
+        <div class="sweater-glow" aria-hidden="true"></div>
+        <div id="sweaterBox" class="sweater-box"></div>
+      </div>
+      <div class="knit-meta" id="knitMeta"></div>
+    </div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="panel" id="step3">
+    <h2><span class="num">3</span> HANG IT ON THE GITHUB CARDWALL 📌</h2>
+    <p class="step-desc">
+      The Oracle files your sweater as a real GitHub issue on
+      <a id="wallRepoLink" href="#" target="_blank" rel="noopener">the cardwall repo</a>
+      <b>through the Sprites connector</b> — still no token on the Sprite. Knit a sweater first, then publish it.
+    </p>
+    <button class="btn big gold" id="publishBtn" type="button" disabled>📌 PUBLISH TO GITHUB</button>
+    <div id="publishResult" class="publish-result"></div>
+  </section>
+
+  <!-- AGENT LOG -->
+  <section class="panel terminal-panel" id="logPanel">
+    <h2>🧠 AGENT LOG <span class="rec blink-a">● REC</span></h2>
+    <pre id="agentLog" class="log" aria-live="polite"></pre>
+  </section>
+
+  <!-- CARDWALL -->
+  <section class="panel" id="cardwall">
+    <h2>🖼️ THE UGLY SWEATER CARDWALL <span class="via">live GitHub issues via connector 🔌</span></h2>
+    <div id="wall" class="wall"></div>
+    <button class="btn small" id="refreshWall" type="button">🔄 RE-READ THE WALL 🔌</button>
+  </section>
+</main>
+
+<footer>
+  <div class="visitor-box">
+    <span class="visitor-label">YOU ARE VISITOR</span>
+    <span id="visitorCount" class="visitor-digits">000000</span>
+    <span class="visitor-sparkle">✨</span>
+  </div>
+  <p class="footer-line">
+    <b>THE UGLY SWEATER ORACLE</b> · <span id="footerAgent">run by Mujeok Notes</span> ·
+    lives on Fly.io Sprite <code id="footerSprite">hackmas-notes</code> ·
+    GitHub read &amp; written through a <b>Sprites connector</b> (key never enters the Sprite) ·
+    code: <a id="codeLink" href="#" target="_blank" rel="noopener">GitHub</a> ·
+    built during <b>Hack-mas 2026</b> for the <b>Ugliest Sweater Award</b> 🏆
+  </p>
+  <p class="footer-line small">⏰ Countdown to Hack-mas deadline (<span id="countdown">…</span>) · ❄️ Snow toggled by your browser's motion preference</p>
+</footer>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
