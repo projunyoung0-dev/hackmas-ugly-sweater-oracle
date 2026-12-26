@@ -1,0 +1,9 @@
+config.json
+config.test.json
+data/
+__pycache__/
+*.pyc
+sample.svg
+s1.svg
+s2.svg
+s3.svg
